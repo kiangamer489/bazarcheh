@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بازارچه | خرید و فروش آسان</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#748094;--line:#e7ebf2;--brand:#2563eb;--brand2:#1d4ed8;--green:#0f9d70;--shadow:0 12px 35px #1720330c}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-size:25px;font-weight:900;color:var(--brand)}.logo span{color:#111827}.nav-actions{display:flex;gap:10px;align-items:center}.btn{padding:12px 17px;border-radius:12px;font-weight:700;background:var(--brand);color:#fff}.btn:hover{background:var(--brand2)}.btn.light{background:#eff4ff;color:var(--brand)}.btn.ghost{background:#f1f3f7;color:#334155}
+.hero{padding:42px 0 28px;background:linear-gradient(120deg,#eaf1ff,#f8fbff 60%,#eafaf5)}.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 12px}.hero p{color:var(--muted);margin:0 0 24px;line-height:1.9}.search{display:flex;gap:10px;max-width:720px;background:#fff;padding:8px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.search input{flex:1;min-width:0;border:0;outline:0;padding:10px;background:transparent}
+main{padding:28px 0 60px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.toolbar h2{margin:0;font-size:22px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);width:100%;outline-color:#9bbcff}.filters select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.photo{height:160px;background:linear-gradient(135deg,#e8eef9,#f7f9fc);display:grid;place-items:center;color:#a2adbf;font-size:42px}.photo img{width:100%;height:100%;object-fit:cover}.content{padding:15px}.tag{font-size:11px;color:var(--green);background:#e9f8f2;padding:5px 9px;border-radius:30px;display:inline-block}.content h3{font-size:16px;margin:11px 0 8px}.price{font-weight:900;font-size:18px;color:#172033}.place{font-size:12px;color:var(--muted);margin-top:10px}.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:16px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+.modal{position:fixed;inset:0;background:#10182788;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 25px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.dialog h2{margin:0;font-size:21px}.close{background:#f1f5f9;border-radius:10px;padding:8px 12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field.full{grid-column:1/-1}.field textarea{min-height:85px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.8}.admin-list{display:grid;gap:10px}.admin-item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}.admin-item small{display:block;color:var(--muted);margin-top:6px}.admin-actions{display:flex;gap:6px}.admin-actions button{padding:8px 10px;border-radius:9px}.approve{background:#e8f8f1;color:#087c55}.reject{background:#fff0f0;color:#bd3030}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.nav{height:64px}.logo{font-size:21px}.nav-actions .ghost{display:none}.nav-actions .btn{padding:10px 12px}.hero{padding:30px 0 22px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.toolbar{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.photo{height:185px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-item{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">بازارچه<span>.</span></div><div class="nav-actions"><button class="btn ghost" id="adminBtn">پنل مدیریت</button><button class="btn" id="openForm">＋ ثبت آگهی</button></div></div></header>
+<section class="hero"><div class="wrap"><h1>چیزی که دنبالش هستی، همین‌جاست.</h1><p>خرید و فروش ساده، سریع و راحت در بازارچه</p><div class="search"><input id="searchInput" placeholder="جست‌وجو بین آگهی‌ها..."><button class="btn" id="searchBtn">جست‌وجو</button></div></div></section>
+<main class="wrap"><div class="toolbar"><h2>آگهی‌های بازارچه</h2><div class="filters"><select id="categoryFilter"><option value="">همه دسته‌ها</option><option>موبایل</option><option>لوازم دیجیتال</option><option>خانه و آشپزخانه</option><option>وسایل نقلیه</option><option>پوشاک</option><option>سایر</option></select><select id="sortFilter"><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></div></div><div class="grid" id="listingGrid"></div></main>
+<footer><div class="wrap">بازارچه — نسخه نمایشی مستقل | اطلاعات این نسخه فقط روی همین مرورگر ذخیره می‌شود.</div></footer>
+<div class="modal" id="formModal"><div class="dialog"><div class="dialog-head"><h2>ثبت آگهی جدید</h2><button class="close" data-close="formModal">بستن ✕</button></div><form id="listingForm"><div class="form-grid"><div class="field full"><label>عنوان آگهی</label><input name="title" required maxlength="70" placeholder="مثلاً گوشی سامسونگ تمیز"></div><div class="field"><label>دسته‌بندی</label><select name="category" required><option value="">انتخاب کنید</option><option>موبایل</option><option>لوازم دیجیتال</option><option>خانه و آشپزخانه</option><option>وسایل نقلیه</option><option>پوشاک</option><option>سایر</option></select></div><div class="field"><label>قیمت (تومان)</label><input name="price" type="number" min="0" required placeholder="مثلاً 15000000"></div><div class="field"><label>شهر</label><input name="city" required placeholder="مثلاً تهران"></div><div class="field"><label>شماره تماس</label><input name="phone" required inputmode="tel" placeholder="09xxxxxxxxx"></div><div class="field full"><label>توضیحات</label><textarea name="description" maxlength="500" placeholder="مشخصات و توضیحات کالا..."></textarea></div></div><p class="hint">آگهی پس از تأیید مدیر در فهرست عمومی نمایش داده می‌شود. این نسخه پرداخت آنلاین ندارد.</p><button class="btn" type="submit" style="width:100%">ثبت برای بررسی</button></form></div></div>
+<div class="modal" id="adminModal"><div class="dialog"><div class="dialog-head"><h2>پنل مدیریت محلی</h2><button class="close" data-close="adminModal">بستن ✕</button></div><div id="adminContent"></div></div></div>
+<script>
+const KEY='bazaarcheh_standalone_v1';
+const initial=[
+{id:1,title:'گوشی موبایل در حد نو',category:'موبایل',price:18500000,city:'تهران',phone:'',description:'نمونه آگهی برای نمایش ظاهر سایت',status:'approved',created:Date.now()-100000},
+{id:2,title:'هدفون بی‌سیم',category:'لوازم دیجیتال',price:1250000,city:'کرج',phone:'',description:'نمونه آگهی بازارچه',status:'approved',created:Date.now()-50000}
+];
+function getItems(){try{return JSON.parse(localStorage.getItem(KEY))||initial}catch{return initial}}
+function saveItems(items){localStorage.setItem(KEY,JSON.stringify(items))}
+if(!localStorage.getItem(KEY))saveItems(initial);
+const money=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0)+' تومان';
+function render(){
+ let q=document.getElementById('searchInput').value.trim().toLowerCase(),cat=document.getElementById('categoryFilter').value,sort=document.getElementById('sortFilter').value;
+ let items=getItems().filter(x=>x.status==='approved'&&(!cat||x.category===cat)&&(!q||(x.title+' '+x.city+' '+x.category).toLowerCase().includes(q)));
+ items.sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:b.created-a.created);
+ const grid=document.getElementById('listingGrid');
+ grid.innerHTML=items.length?items.map(x=>`<article class="card"><div class="photo">◇</div><div class="content"><span class="tag">${esc(x.category)}</span><h3>${esc(x.title)}</h3><div class="price">${money(x.price)}</div><div class="place">⌖ ${esc(x.city)}</div></div></article>`).join(''):'<div class="empty">آگهی‌ای پیدا نشد. اولین آگهی را ثبت کن.</div>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function open(id){document.getElementById(id).classList.add('show')}
+function close(id){document.getElementById(id).classList.remove('show')}
+document.getElementById('openForm').onclick=()=>open('formModal');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)close(m.id)}));
+document.getElementById('searchBtn').onclick=render;
+document.getElementById('searchInput').addEventListener('input',render);
+document.getElementById('categoryFilter').onchange=render;
+document.getElementById('sortFilter').onchange=render;
+document.getElementById('listingForm').onsubmit=e=>{
+ e.preventDefault();let f=new FormData(e.target),items=getItems();
+ items.unshift({id:Date.now(),title:f.get('title'),category:f.get('category'),price:Number(f.get('price')),city:f.get('city'),phone:f.get('phone'),description:f.get('description'),status:'pending',created:Date.now()});
+ saveItems(items);e.target.reset();close('formModal');alert('آگهی ثبت شد و در انتظار تأیید مدیر است.');render();
+};
+document.getElementById('adminBtn').onclick=()=>{
+ let pin=prompt('رمز پنل مدیریت را وارد کن:');
+ if(pin!=='bazaarcheh-demo'){alert('رمز نادرست است. رمز نمایشی: bazaarcheh-demo');return}
+ renderAdmin();open('adminModal');
+};
+function renderAdmin(){
+ let pending=getItems().filter(x=>x.status==='pending');
+ document.getElementById('adminContent').innerHTML=pending.length?'<div class="admin-list">'+pending.map(x=>`<div class="admin-item"><div><b>${esc(x.title)}</b><small>${esc(x.category)} · ${money(x.price)} · ${esc(x.city)}</small></div><div class="admin-actions"><button class="approve" onclick="moderate(${x.id},'approved')">تأیید</button><button class="reject" onclick="moderate(${x.id},'rejected')">رد</button></div></div>`).join('')+'</div>':'<div class="empty">آگهی در انتظار بررسی وجود ندارد.</div>';
+}
+function moderate(id,status){saveItems(getItems().map(x=>x.id===id?{...x,status}:x));renderAdmin();render()}
+render();
+</script>
+</body></html>
